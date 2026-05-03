@@ -398,6 +398,11 @@ nav.scrolled{background:rgba(6,6,6,0.97);border-bottom-color:rgba(212,160,23,0.1
 .ftextarea{resize:vertical;min-height:96px}
 .fsubmit{width:100%;padding:14px;background:var(--or);color:var(--noir);border:none;border-radius:8px;font-family:var(--font-b);font-size:.92rem;font-weight:700;cursor:pointer;margin-top:6px;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(212,160,23,.3)}
 .fsubmit:hover{background:var(--or-light);transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,160,23,.42)}
+.form-mailto-hint{
+  font-size:.72rem;color:var(--texte-dim);
+  text-align:center;margin-bottom:8px;
+  font-style:italic;line-height:1.4;
+}
 .form-ok{display:none;padding:14px 18px;margin-bottom:18px;background:rgba(39,174,96,.1);border:1px solid rgba(39,174,96,.3);border-radius:8px;color:#5ddf8c;font-size:.87rem;line-height:1.5}
 .fnote{font-size:.7rem;color:rgba(255,255,255,.18);text-align:center;margin-top:12px;line-height:1.5}
 
@@ -446,6 +451,9 @@ footer{background:var(--noir);padding:72px 56px 44px;border-top:1px solid var(--
   .nav-links.open li{width:100%}
   .nav-links.open a{display:block;padding:13px 28px;font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.03)}
   .hamburger{display:flex}
+  /* Logo navbar réduit à 28px sur mobile — le PNG contient déjà le nom CIBORE */
+  .nav-logo img{height:28px}
+  .nav-logo{height:28px}
   .sec{padding:80px 24px}
   #contact{padding:80px 24px}
   footer{padding:56px 24px 40px}
@@ -643,7 +651,7 @@ footer{background:var(--noir);padding:72px 56px 44px;border-top:1px solid var(--
     <div class="cred-grid">
       <div class="cred-left rv">
         <p id="cred-p1-txt">CIBORE est une structure en développement, fondée sur <strong>une gouvernance claire et une vision long-terme.</strong></p>
-        <p id="cred-p2-txt">Nous préparons le déploiement d'un réseau national de recharge électrique conforme aux standards internationaux, avec une approche méthodique et transparente.</p>
+        <p id="cred-p2-txt">Nous préparons le déploiement d'un réseau de recharge électrique en Côte d'Ivoire conforme aux standards internationaux, avec une approche méthodique et transparente.</p>
         <p id="cred-p3-txt">Notre ambition : offrir un cadre fiable et structuré aux investisseurs, fabricants et propriétaires d'espaces engagés dans la transition énergétique en Côte d'Ivoire.</p>
         <p class="fondateur-line" id="cred-founder-txt">Fondé par <strong>José ETTIEN</strong> — entrepreneur ivoirien d'ancrage international, pour un déploiement africain.</p>
       </div>
@@ -788,6 +796,7 @@ footer{background:var(--noir);padding:72px 56px 44px;border-top:1px solid var(--
         </select>
       </div>
       <div class="fg"><label class="flabel" id="f-msg-lbl-txt">Message</label><textarea class="ftextarea" id="fMsg" placeholder="Décrivez votre projet ou votre intérêt pour CIBORE..."></textarea></div>
+      <p class="form-mailto-hint" id="f-mailto-hint-txt">Votre application email s'ouvrira pour finaliser l'envoi.</p>
       <button class="fsubmit" id="f-submit-txt" onclick="submitForm()">Envoyer le message →</button>
       <p class="fnote" id="f-note-txt">Vos données sont protégées et utilisées uniquement pour traiter votre demande.<br>CIBORE répond sous 48h ouvrées.</p>
     </div>
@@ -970,7 +979,7 @@ const TRANSLATIONS = {
   'vision-quote':     {fr:'La transition énergétique arrive en Afrique de l\'Ouest.<br>Nous construisons la route.', en:'The energy transition is coming to West Africa.<br>We are building the road.'},
   'vision-slogan':    {fr:'POWERING TOMORROW\'S JOURNEYS', en:'POWERING TOMORROW\'S JOURNEYS'},
   'cred-p1':          {fr:'CIBORE est une structure en développement, fondée sur <strong>une gouvernance claire et une vision long-terme.</strong>', en:'CIBORE is a development-stage company, built on <strong>clear governance and a long-term vision.</strong>'},
-  'cred-p2':          {fr:'Nous préparons le déploiement d\'un réseau national de recharge électrique conforme aux standards internationaux, avec une approche méthodique et transparente.', en:'We are preparing the deployment of a national EV charging network meeting international standards, with a methodical and transparent approach.'},
+  'cred-p2':          {fr:'Nous préparons le déploiement d\'un réseau de recharge électrique en Côte d\'Ivoire conforme aux standards internationaux, avec une approche méthodique et transparente.', en:'We are preparing the deployment of an EV charging network in Côte d\'Ivoire meeting international standards, with a methodical and transparent approach.'},
   'cred-p3':          {fr:'Notre ambition : offrir un cadre fiable et structuré aux investisseurs, fabricants et propriétaires d\'espaces engagés dans la transition énergétique en Côte d\'Ivoire.', en:'Our ambition: to offer a reliable and structured framework for investors, manufacturers and space owners engaged in the energy transition in Côte d\'Ivoire.'},
   'cred-founder':     {fr:'Fondé par <strong>José ETTIEN</strong> — entrepreneur ivoirien d\'ancrage international, pour un déploiement africain.', en:'Founded by <strong>José ETTIEN</strong> — an Ivorian entrepreneur with international reach, for an African deployment.'},
   'recru-text':       {fr:'<strong>Équipe opérationnelle en constitution.</strong> Nous recrutons les profils qui partagent la vision CIBORE — techniciens, commerciaux, opérateurs terrain.', en:'<strong>Operational team being built.</strong> We are recruiting profiles who share the CIBORE vision — technicians, sales, field operators.'},
@@ -1002,6 +1011,7 @@ const TRANSLATIONS = {
   'f-msg-lbl':        {fr:'Message', en:'Message'},
   'f-msg-ph':         {fr:'Décrivez votre projet ou votre intérêt pour CIBORE...', en:'Describe your project or interest in CIBORE...'},
   'f-submit':         {fr:'Envoyer le message →', en:'Send message →'},
+  'f-mailto-hint':    {fr:'Votre application email s\'ouvrira pour finaliser l\'envoi.', en:'Your email app will open to complete the submission.'},
   'f-note':           {fr:'Vos données sont protégées et utilisées uniquement pour traiter votre demande.<br>CIBORE répond sous 48h ouvrées.', en:'Your data is protected and used only to process your request.<br>CIBORE responds within 48 business hours.'},
   'f-ok':             {fr:'✅ Message envoyé ! Nous vous répondrons sous 48h ouvrées.', en:'✅ Message sent! We will reply within 48 business hours.'},
   // FOOTER
@@ -1119,6 +1129,7 @@ function applyTranslations(lang) {
   setAttr('fMsg', 'placeholder', t['f-msg-ph'][L]);
   setHTML('f-submit-txt', t['f-submit'][L]);
   setHTML('f-note-txt', t['f-note'][L]);
+  setHTML('f-mailto-hint-txt', t['f-mailto-hint'][L]);
   setHTML('formOk', t['f-ok'][L]);
   // Footer
   setHTML('footer-nav-h-txt', t['footer-nav-h'][L]);
