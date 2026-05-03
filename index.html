@@ -271,26 +271,51 @@ nav.scrolled{background:rgba(6,6,6,0.97);border-bottom-color:rgba(212,160,23,0.1
 }
 
 /* 3. Scène — cadre arrondi, schéma centré verticalement */
+/* ── Vision scene : cadre impeccable, zéro tache noire ── */
 .vision-scene{
   position:relative;z-index:1;
   width:100%;max-width:1050px;
   margin-bottom:40px;
-  background:rgba(255,255,255,0.04);
-  border-radius:16px;
-  /* overflow:hidden supprimé — on utilise padding pour centrer */
-  /* Padding égal haut et bas = espace symétrique autour du schéma */
-  padding:32px 24px;
+  /* Fond vert exact de l'image pour fusion parfaite */
+  background:#112b1e;
+  border-radius:20px;
+  padding:32px 28px;
   display:flex;
   align-items:center;
   justify-content:center;
   line-height:0;
   box-sizing:border-box;
+  /* Bordure subtile dorée très légère */
+  border:1px solid rgba(212,160,23,0.12);
+  /* Ombre douce pour profondeur */
+  box-shadow:0 8px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+  overflow:hidden;
+}
+/* Masques dégradés sur les 4 bords pour fondre l'image dans le cadre */
+.vision-scene::before{
+  content:'';
+  position:absolute;inset:0;z-index:2;
+  pointer-events:none;border-radius:20px;
+  background:
+    /* Fondu gauche */
+    linear-gradient(to right,  #112b1e 0%, transparent 12%),
+    /* Fondu droite */
+    linear-gradient(to left,   #112b1e 0%, transparent 12%),
+    /* Fondu haut */
+    linear-gradient(to bottom, #112b1e 0%, transparent 18%),
+    /* Fondu bas */
+    linear-gradient(to top,    #112b1e 0%, transparent 18%);
 }
 .vision-scene-img{
   display:block;
   width:100%;
   height:auto;
   border-radius:10px;
+  position:relative;z-index:1;
+  /* mix-blend-mode élimine les résidus noirs de l'image PNG */
+  mix-blend-mode:screen;
+  /* Légère désaturation pour harmoniser les verts */
+  filter:saturate(0.92) brightness(1.05);
 }
 
 /* 4. Logo complet fond sombre */
